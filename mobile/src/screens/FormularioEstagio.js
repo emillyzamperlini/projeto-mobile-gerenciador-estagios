@@ -4,8 +4,7 @@ import { View, Text, TextInput, Pressable, ScrollView, StyleSheet, Alert } from 
 
 export default function FormularioEstagio({ navigation, route }) {
     const estagio = route.params?.estagio;
-    const API = 'http://192.168.15.5:8080/api/estagios';
-
+    const API = 'http://192.168.2.106:8080/api/estagios';
     const [empresa, setEmpresa] = useState('');
     const [cargo, setCargo] = useState('');
     const [descricao, setDescricao] = useState('');

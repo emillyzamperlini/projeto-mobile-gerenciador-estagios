@@ -8,8 +8,7 @@ export default function ListaEstagios({ navigation }) {
     const [busca, setBusca] = useState('');
     const [ordem, setOrdem] = useState('asc');
 
-    const API = 'http://192.168.15.5:8080/api/estagios';
-
+    const API = 'http://192.168.2.106:8080/api/estagios';
     useFocusEffect(
         useCallback(() => {
             carregarEstagios();
@@ -35,25 +34,43 @@ export default function ListaEstagios({ navigation }) {
     function formatarData(data) {
         if (!data) return '';
         return data.split('-').reverse().join('/');
-    }
+    }''
 
-    function excluirEstagio(id) {
-        Alert.alert(
-            'Excluir estágio',
-            'Deseja realmente excluir este estágio?',
-            [
-                { text: 'Cancelar', style: 'cancel' },
-                {
-                    text: 'Excluir',
-                    style: 'destructive',
-                    onPress: () => {
-                        setEstagios(lista => lista.filter(item => item.id !== id));
-                        Alert.alert('Sucesso', 'Estágio removido da lista.');
+    
+function excluirEstagio(id) {
+    Alert.alert(
+        'Excluir estágio',
+        'Deseja realmente excluir este estágio?',
+        [
+            { text: 'Cancelar', style: 'cancel' },
+            {
+                text: 'Excluir',
+                style: 'destructive',
+                onPress: async () => {
+                    try {
+                        const resposta = await fetch(`${API}/${id}`, {
+                            method: 'DELETE'
+                        });
+
+                        if (!resposta.ok) {
+                            throw new Error('Não foi possível excluir o estágio.');
+                        }
+
+                        setEstagios(lista =>
+                            lista.filter(item => item.id !== id)
+                        );
+
+                        Alert.alert('Sucesso', 'Estágio excluído com sucesso!');
+                    } catch (erro) {
+                        console.log('Erro ao excluir estágio:', erro);
+                        Alert.alert('Erro', 'Não foi possível excluir o estágio.');
                     }
                 }
-            ]
-        );
-    }
+            }
+        ]
+    );
+}
+
 
     const estagiosFiltrados = estagios.filter(item =>
         (item.empresa || '').toLowerCase().includes(busca.toLowerCase())
